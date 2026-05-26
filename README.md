@@ -1,1 +1,1 @@
-# -JO-RA-BOBO-milliy-taomlar
+JORA-BOBO-milliy-taomlar
