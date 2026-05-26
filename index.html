@@ -3,151 +3,585 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JO-RA-BOBO Milliy Taomlar Menyusi</title>
-  <meta name="description" content="JO-RA-BOBO restoran menyusi. O'zbek milliy taomlar.">
+  <title>JO'RA BOBO - Milliy Taomlar Menyusi</title>
+  <meta name="description" content="JO'RA BOBO milliy taomlar restoran menyusi. Tandir, shashlik, lag'mon, osh va boshqa o'zbek milliy taomlari.">
+  <meta name="keywords" content="Jo'ra Bobo, restoran, milliy taomlar, o'zbek taomlari, tandir, shashlik, menyu">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family: Arial, sans-serif; background: #fff8f0; }
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #f0d080;
+      --dark: #1a0a00;
+      --dark2: #2d1500;
+      --red: #8B1a00;
+      --cream: #fdf6e3;
+      --text: #3a1f00;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--dark);
+      color: var(--cream);
+      min-height: 100vh;
+    }
+
+    /* ATLAS pattern background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 2px, transparent 2px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(201,168,76,0.03) 0px, rgba(201,168,76,0.03) 2px, transparent 2px, transparent 20px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== HEADER ===== */
     header {
-      background: linear-gradient(135deg, #8B0000, #c0392b);
-      color: white; text-align: center; padding: 40px 20px;
+      position: relative;
+      text-align: center;
+      padding: 0;
+      overflow: hidden;
     }
-    header h1 { font-size: 2.2em; letter-spacing: 2px; }
-    header p { margin-top: 8px; opacity: 0.9; }
-    .category { max-width: 960px; margin: 30px auto; padding: 0 15px; }
-    .category h2 {
-      font-size: 1.5em; border-left: 5px solid #8B0000;
-      padding-left: 12px; margin-bottom: 20px; color: #8B0000;
+
+    .atlas-strip {
+      height: 18px;
+      background: repeating-linear-gradient(
+        90deg,
+        #e63946 0px, #e63946 18px,
+        #ffd60a 18px, #ffd60a 36px,
+        #06d6a0 36px, #06d6a0 54px,
+        #118ab2 54px, #118ab2 72px,
+        #9b2226 72px, #9b2226 90px,
+        #e9c46a 90px, #e9c46a 108px,
+        #f4a261 108px, #f4a261 126px,
+        #264653 126px, #264653 144px
+      );
     }
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 20px;
+
+    .header-inner {
+      background: linear-gradient(180deg, #1a0800 0%, #2d1200 60%, #1a0800 100%);
+      padding: 40px 20px 35px;
+      position: relative;
     }
-    .card {
-      background: white; border-radius: 14px;
-      overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-      transition: transform 0.2s;
+
+    .header-inner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.15) 0%, transparent 70%);
     }
-    .card:hover { transform: translateY(-5px); }
-    .card img { width: 100%; height: 190px; object-fit: cover; }
-    .card-body { padding: 15px; }
-    .card-body h3 { font-size: 1.1em; margin-bottom: 5px; }
-    .card-body p { color: #777; font-size: 0.88em; margin-bottom: 10px; }
-    .price { font-size: 1.2em; font-weight: bold; color: #8B0000; }
+
+    .ornament {
+      font-size: 1.4em;
+      color: var(--gold);
+      letter-spacing: 8px;
+      opacity: 0.7;
+      margin-bottom: 10px;
+    }
+
+    .logo-frame {
+      display: inline-block;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      padding: 12px 40px;
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .logo-frame::before,
+    .logo-frame::after {
+      content: '✦';
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 1.2em;
+    }
+    .logo-frame::before { left: -16px; }
+    .logo-frame::after { right: -16px; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2em, 7vw, 3.2em);
+      font-weight: 900;
+      color: var(--gold-light);
+      letter-spacing: 3px;
+      line-height: 1.1;
+      text-shadow: 0 0 30px rgba(201,168,76,0.4);
+    }
+
+    .subtitle {
+      font-size: 0.95em;
+      color: var(--gold);
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0.85;
+    }
+
+    .tagline {
+      font-style: italic;
+      color: rgba(253,246,227,0.6);
+      font-size: 0.9em;
+      margin-top: 14px;
+      line-height: 1.8;
+    }
+
+    /* ===== BANNER IMAGE ===== */
+    .banner {
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      opacity: 0.85;
+    }
+
+    /* ===== MENU SECTION ===== */
+    .menu-container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 50px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6em, 5vw, 2.2em);
+      color: var(--gold);
+      text-align: center;
+      margin: 40px 0 24px;
+      position: relative;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+    .section-title::before,
+    .section-title::after {
+      content: '';
+      display: inline-block;
+      width: 50px;
+      height: 2px;
+      background: var(--gold);
+      vertical-align: middle;
+      margin: 0 12px;
+      opacity: 0.6;
+    }
+
+    /* MENU ITEMS */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: rgba(255,255,255,0.03);
+      border-left: 3px solid transparent;
+      border-radius: 4px;
+      transition: all 0.25s ease;
+      cursor: default;
+    }
+
+    .menu-item:hover {
+      background: rgba(201,168,76,0.08);
+      border-left-color: var(--gold);
+      transform: translateX(4px);
+    }
+
+    .item-name {
+      font-size: clamp(0.9em, 3vw, 1.05em);
+      font-weight: 600;
+      color: var(--cream);
+      letter-spacing: 0.5px;
+    }
+
+    .item-dots {
+      flex: 1;
+      height: 1px;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(201,168,76,0.3) 0px,
+        rgba(201,168,76,0.3) 4px,
+        transparent 4px,
+        transparent 10px
+      );
+      margin: 0 12px;
+    }
+
+    .item-price {
+      font-size: 0.95em;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      font-size: 0.78em;
+      color: rgba(253,246,227,0.45);
+      margin-top: 2px;
+      font-style: italic;
+    }
+
+    .item-left { flex: 1; min-width: 0; }
+
+    /* Divider */
+    .divider {
+      text-align: center;
+      color: var(--gold);
+      opacity: 0.4;
+      font-size: 1.2em;
+      letter-spacing: 10px;
+      margin: 10px 0 4px;
+    }
+
+    /* ===== MENU IMAGE ===== */
+    .menu-image-wrapper {
+      margin: 30px 0;
+      border: 1px solid rgba(201,168,76,0.25);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .menu-image-wrapper img {
+      width: 100%;
+      display: block;
+    }
+
+    /* ===== FOOTER ===== */
     footer {
-      text-align: center; padding: 30px;
-      color: #999; font-size: 0.85em; margin-top: 30px;
-      border-top: 1px solid #eee;
+      background: var(--dark2);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 1;
     }
+    footer .f-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3em;
+      color: var(--gold);
+      letter-spacing: 3px;
+    }
+    footer p {
+      color: rgba(253,246,227,0.4);
+      font-size: 0.82em;
+      margin-top: 8px;
+    }
+
+    /* Scroll animation */
+    .menu-item {
+      opacity: 0;
+      animation: fadeUp 0.4s ease forwards;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .menu-item:nth-child(1)  { animation-delay: 0.05s; }
+    .menu-item:nth-child(2)  { animation-delay: 0.10s; }
+    .menu-item:nth-child(3)  { animation-delay: 0.15s; }
+    .menu-item:nth-child(4)  { animation-delay: 0.20s; }
+    .menu-item:nth-child(5)  { animation-delay: 0.25s; }
+    .menu-item:nth-child(6)  { animation-delay: 0.30s; }
+    .menu-item:nth-child(7)  { animation-delay: 0.35s; }
+    .menu-item:nth-child(8)  { animation-delay: 0.40s; }
+    .menu-item:nth-child(9)  { animation-delay: 0.45s; }
+    .menu-item:nth-child(10) { animation-delay: 0.50s; }
+    .menu-item:nth-child(11) { animation-delay: 0.55s; }
+    .menu-item:nth-child(12) { animation-delay: 0.60s; }
+    .menu-item:nth-child(13) { animation-delay: 0.65s; }
+    .menu-item:nth-child(14) { animation-delay: 0.70s; }
+    .menu-item:nth-child(15) { animation-delay: 0.75s; }
   </style>
 </head>
 <body>
 
+<!-- ATLAS STRIP -->
+<div class="atlas-strip"></div>
+
+<!-- HEADER -->
 <header>
-  <h1>🍽️ JO-RA-BOBO</h1>
-  <p>O'zbek Milliy Taomlar Menyusi</p>
-  <p>📍 Manzil: ___ | ☎️ +998 __ ___ __ __</p>
+  <div class="header-inner">
+    <div class="ornament">❖ ❖ ❖</div>
+    <div class="logo-frame">
+      <h1>JO'RA BOBO</h1>
+      <p class="subtitle">Milliy Taomlar</p>
+    </div>
+    <p class="tagline">
+      Siz istagan tam · Siz istagan ovqat<br>
+      Siz istagan vaqtda · Yoqimli ishtaha!
+    </p>
+  </div>
 </header>
 
-<!-- SALATLAR -->
-<div class="category">
-  <h2>🥗 Salatlar</h2>
-  <div class="menu-grid">
+<!-- BANNER RASM (o'zingizning rasmingiz) -->
+<!-- <img class="banner" src="32385.jpg" alt="JO'RA BOBO restoran"> -->
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Salat">
-      <div class="card-body">
-        <h3>Achchiq-chuchuk</h3>
-        <p>Pomidor, bodring, piyoz, o'simlik yog'i</p>
-        <div class="price">20 000 so'm</div>
+<div class="menu-container">
+
+  <!-- ===== OVQATLAR ===== -->
+  <div class="section-title">🍖 Ovqatlar</div>
+
+  <div class="menu-list">
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Tandir</div>
+        <div class="item-desc">Qo'y go'shti</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop" alt="Salat 2">
-      <div class="card-body">
-        <h3>Olivye salati</h3>
-        <p>Kartoshka, kolbasa, mayonez</p>
-        <div class="price">25 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qizilcha</div>
+        <div class="item-desc">Qo'y go'shti</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qovurilgan</div>
+        <div class="item-desc">Mol go'shti</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qozon Kabob</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qovurilgan Baliq</div>
+        <div class="item-desc">Sazan</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qovurilgan Baliq</div>
+        <div class="item-desc">Tolstolop</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Somsa</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Tomchi Somsa</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qiyma Shashlik</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Kuzkavoy Shashlik</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Kurka Jiz</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Chixambili</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Mol Sho'rva</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Qo'y Sho'rva</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Kartoshka Free</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
   </div>
-</div>
 
-<!-- ASOSIY TAOMLAR -->
-<div class="category">
-  <h2>🍖 Asosiy taomlar</h2>
-  <div class="menu-grid">
+  <!-- ===== SALATLAR ===== -->
+  <div class="section-title">🥗 Salatlar</div>
 
-    <div class="card">
-      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Plov.jpg/800px-Plov.jpg" alt="Osh">
-      <div class="card-body">
-        <h3>O'zbek oshi</h3>
-        <p>An'anaviy plov, qo'y go'shti bilan</p>
-        <div class="price">45 000 so'm</div>
+  <div class="menu-list">
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Bodring Tuzlama</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1544025162-d76594e8bb4e?w=400&h=300&fit=crop" alt="Shashlik">
-      <div class="card-body">
-        <h3>Shashlik</h3>
-        <p>Mol go'shtidan, o'tin o'tida pishirilgan</p>
-        <div class="price">55 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Pomidor Tuzlama</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop" alt="Lag'mon">
-      <div class="card-body">
-        <h3>Lag'mon</h3>
-        <p>Qo'lda tayyorlangan, sabzavotli</p>
-        <div class="price">35 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Chiroqchi Salat</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=300&fit=crop" alt="So'msa">
-      <div class="card-body">
-        <h3>So'msa</h3>
-        <p>Tandirda pishirilgan, go'shtli</p>
-        <div class="price">15 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Svejiy Salat</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-  </div>
-</div>
-
-<!-- ICHIMLIKLAR -->
-<div class="category">
-  <h2>🥤 Ichimliklar</h2>
-  <div class="menu-grid">
-
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop" alt="Choy">
-      <div class="card-body">
-        <h3>Ko'k choy</h3>
-        <p>Yangi damлаngan, choynakda</p>
-        <div class="price">10 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Karam Tuzlama</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
-    <div class="card">
-      <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=400&h=300&fit=crop" alt="Sharbat">
-      <div class="card-body">
-        <h3>Tabiiy sharbat</h3>
-        <p>Toza mevalardan siqilgan</p>
-        <div class="price">20 000 so'm</div>
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Bahor Salati</div>
       </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
     </div>
 
   </div>
+
+  <!-- ===== ICHIMLIKLAR ===== -->
+  <div class="section-title">🥤 Ichimliklar</div>
+
+  <div class="menu-list">
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Coca-Cola</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Fanta</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Sprite</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Schweppes</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Lipton Ice Tea</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+    <div class="menu-item">
+      <div class="item-left">
+        <div class="item-name">Ko'k Choy</div>
+        <div class="item-desc">Choynakda</div>
+      </div>
+      <div class="item-dots"></div>
+      <div class="item-price">— so'm</div>
+    </div>
+
+  </div>
+
+  <!-- Menyu rasm -->
+  <div class="menu-image-wrapper" style="margin-top:40px;">
+    <img src="32384.jpg" alt="JO'RA BOBO menyu">
+  </div>
+
 </div>
 
+<!-- FOOTER -->
+<div class="atlas-strip"></div>
 <footer>
-  <p>© 2025 JO-RA-BOBO Restoran | Barcha huquqlar himoyalangan</p>
+  <div class="f-logo">❖ JO'RA BOBO ❖</div>
+  <p>Milliy Taomlar · Yoqimli ishtaha!</p>
+  <p style="margin-top:6px;">📍 Manzil: ___ &nbsp;|&nbsp; ☎️ +998 __ ___ __ __</p>
 </footer>
 
 </body>
