@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JO-RA-BOBO Milliy Taomlar Menyusi</title>
+  <meta name="description" content="JO-RA-BOBO restoran menyusi. O'zbek milliy taomlar.">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: Arial, sans-serif; background: #fff8f0; }
+    header {
+      background: linear-gradient(135deg, #8B0000, #c0392b);
+      color: white; text-align: center; padding: 40px 20px;
+    }
+    header h1 { font-size: 2.2em; letter-spacing: 2px; }
+    header p { margin-top: 8px; opacity: 0.9; }
+    .category { max-width: 960px; margin: 30px auto; padding: 0 15px; }
+    .category h2 {
+      font-size: 1.5em; border-left: 5px solid #8B0000;
+      padding-left: 12px; margin-bottom: 20px; color: #8B0000;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white; border-radius: 14px;
+      overflow: hidden; box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+      transition: transform 0.2s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    .card img { width: 100%; height: 190px; object-fit: cover; }
+    .card-body { padding: 15px; }
+    .card-body h3 { font-size: 1.1em; margin-bottom: 5px; }
+    .card-body p { color: #777; font-size: 0.88em; margin-bottom: 10px; }
+    .price { font-size: 1.2em; font-weight: bold; color: #8B0000; }
+    footer {
+      text-align: center; padding: 30px;
+      color: #999; font-size: 0.85em; margin-top: 30px;
+      border-top: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ JO-RA-BOBO</h1>
+  <p>O'zbek Milliy Taomlar Menyusi</p>
+  <p>📍 Manzil: ___ | ☎️ +998 __ ___ __ __</p>
+</header>
+
+<!-- SALATLAR -->
+<div class="category">
+  <h2>🥗 Salatlar</h2>
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&h=300&fit=crop" alt="Salat">
+      <div class="card-body">
+        <h3>Achchiq-chuchuk</h3>
+        <p>Pomidor, bodring, piyoz, o'simlik yog'i</p>
+        <div class="price">20 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&h=300&fit=crop" alt="Salat 2">
+      <div class="card-body">
+        <h3>Olivye salati</h3>
+        <p>Kartoshka, kolbasa, mayonez</p>
+        <div class="price">25 000 so'm</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ASOSIY TAOMLAR -->
+<div class="category">
+  <h2>🍖 Asosiy taomlar</h2>
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Plov.jpg/800px-Plov.jpg" alt="Osh">
+      <div class="card-body">
+        <h3>O'zbek oshi</h3>
+        <p>An'anaviy plov, qo'y go'shti bilan</p>
+        <div class="price">45 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1544025162-d76594e8bb4e?w=400&h=300&fit=crop" alt="Shashlik">
+      <div class="card-body">
+        <h3>Shashlik</h3>
+        <p>Mol go'shtidan, o'tin o'tida pishirilgan</p>
+        <div class="price">55 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&h=300&fit=crop" alt="Lag'mon">
+      <div class="card-body">
+        <h3>Lag'mon</h3>
+        <p>Qo'lda tayyorlangan, sabzavotli</p>
+        <div class="price">35 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=400&h=300&fit=crop" alt="So'msa">
+      <div class="card-body">
+        <h3>So'msa</h3>
+        <p>Tandirda pishirilgan, go'shtli</p>
+        <div class="price">15 000 so'm</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ICHIMLIKLAR -->
+<div class="category">
+  <h2>🥤 Ichimliklar</h2>
+  <div class="menu-grid">
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=400&h=300&fit=crop" alt="Choy">
+      <div class="card-body">
+        <h3>Ko'k choy</h3>
+        <p>Yangi damлаngan, choynakda</p>
+        <div class="price">10 000 so'm</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1622597467836-f3285f2131b8?w=400&h=300&fit=crop" alt="Sharbat">
+      <div class="card-body">
+        <h3>Tabiiy sharbat</h3>
+        <p>Toza mevalardan siqilgan</p>
+        <div class="price">20 000 so'm</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 JO-RA-BOBO Restoran | Barcha huquqlar himoyalangan</p>
+</footer>
+
+</body>
+</html>
